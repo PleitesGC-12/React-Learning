@@ -1,4 +1,5 @@
 import {useState} from "react"
+import AddTask from "./components/AddTask"
 
 const Items = ({name, viewed}) => {
     return (
@@ -33,7 +34,7 @@ const ListApp = () => {
                {array.map(item => <Items key={item.name} name={item.name} viewed={item.viewed}/>)} 
             </ol>
 
-            <button onClick={addTask}>Add task</button>
+            <AddTask/>
         </div>
     )
 }
