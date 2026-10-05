@@ -1,6 +1,6 @@
 import {useState} from "react"
 
-const AddTask = () => {
+const AddTask = ({addTask}) => {
   
     const [inputValue, setInputValue] = useState("");
 
@@ -9,8 +9,13 @@ const AddTask = () => {
     }
 
     const whenSubmit = (event)  => {
+
+        const send = {
+            name: inputValue,
+            viewed: false
+        }
         event.preventDefault();
-        console.log(inputValue)
+        addTask(tasks => [...tasks, send])
     }
 
     return (

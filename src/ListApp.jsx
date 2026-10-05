@@ -23,10 +23,7 @@ const ListApp = () => {
 
     const [array, setArray] = useState(sectionList);
 
-    const addTask = () => {
-        setArray([...array, {name: "new", viewed: false}])
-    }
-
+   
     return (
         <div>
             <h1>List of studied topics:</h1>
@@ -34,7 +31,7 @@ const ListApp = () => {
                {array.map(item => <Items key={item.name} name={item.name} viewed={item.viewed}/>)} 
             </ol>
 
-            <AddTask/>
+            <AddTask addTask={setArray}/>
         </div>
     )
 }
