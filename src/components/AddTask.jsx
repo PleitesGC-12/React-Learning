@@ -9,13 +9,8 @@ const AddTask = ({addTask}) => {
     }
 
     const whenSubmit = (event)  => {
-
-        const send = {
-            name: inputValue,
-            viewed: false
-        }
         event.preventDefault();
-        addTask(tasks => [...tasks, send])
+        addTask(inputValue)
     }
 
     return (
