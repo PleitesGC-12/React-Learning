@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { fetchData } from "../helpers/fetchData"
 
 // This is a custom hook
 // This hook is responsible for calling the API and obtaining the desired data
@@ -7,25 +8,17 @@ const useFetchData = (endPoint) => {
     const [data, setData] = useState([])
     const [isLoading, setIsLoading] = useState(true)
     
-    const fetchData = async () => {
-        
-        try {
-            // On the first render it calls the endpoint users to fetch the data
-            // On the second render it calls the endpoint comments when you click the button
-            const response = await fetch(`https://jsonplaceholder.typicode.com/${endPoint}`)
-            const data = await response.json()
-            console.log(data)
-            
-            setData(data)
-            setIsLoading(false)
-    
-        } catch (error) {
-            console.error(error)
-        }
+    // we can fetch the data by calling the helper and creating a new async/await function to include in the useEffect
+    const getData = async () => {
+        // From the object fetchData returns, take the property called data and create a variable called data. Do the same for isLoading
+        const {data, isLoading} = await fetchData(endPoint)
+        setData(data)
+        setIsLoading(isLoading)
     }
 
     useEffect( () => {
-        fetchData()
+        // now we only call the getData function
+        getData()
     }, [endPoint])
 
     
