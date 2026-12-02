@@ -1,28 +1,9 @@
-import {useState, useEffect} from "react"
+import useFetchData from "../hooks/useFetchData"
 
 const UserList = ({ endPoint }) => {
     
-    const [data, setData] = useState([])
-        
-    const fetchData = async () => {
-                
-        try {
-            // On the first render it calls the endpoint users to fetch the data
-            // On the second render it calls the endpoint comments when you click the button
-            const response = await fetch(`https://jsonplaceholder.typicode.com/${endPoint}`)
-            const data = await response.json()
-            setData(data)
-    
-        } catch (error) {
-            console.error(error)
-        }
-    }
-    
-    useEffect( () => {
-        
-        fetchData()
-
-    }, [endPoint])
+    // Hey hook, here is my endPoint, give me back the data
+    const {data, isLoading} = useFetchData(endPoint)
 
     return (
         <div>
