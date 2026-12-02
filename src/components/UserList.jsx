@@ -8,8 +8,12 @@ const UserList = ({ endPoint }) => {
     return (
         <div>
             <ul>
-                {endPoint == "users" ? data.map( item => <li key={item.id}>{item.name}</li>)
-                                    : data.map(item => <li key={item.id}>{item.body}</li>)}
+                {isLoading 
+                    ? <p>Loading...</p> 
+                    : endPoint == "users" 
+                        ? data.map( item => <li key={item.id}>{item.name}</li>)
+                        : data.map(item => <li key={item.id}>{item.body}</li>)
+                }
             </ul>
         </div>
     )
